@@ -2,7 +2,7 @@
 
 Draft statements for the three products, written to drive requirements and
 risk analysis. Classification is the manufacturer's preliminary reasoning,
-not a notified-body or FDA decision.
+not a notified-body or FDA decision. 
 
 ## App A: ward respiratory monitor (PPG)
 

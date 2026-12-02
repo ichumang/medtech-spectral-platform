@@ -1,6 +1,6 @@
 """Summarise a JaCoCo CSV report: line and branch coverage per package and total."""
 import csv
-import json
+import json 
 import sys
 from collections import defaultdict
 

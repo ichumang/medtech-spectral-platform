@@ -1,0 +1,47 @@
+"""Shared pytest setup and requirement markers for traceability.
+
+Tests carry @pytest.mark.req("ENG-07", ...); after the run the mapping
+test -> requirements -> outcome goes to build/py_trace.json (or $SPM_TRACE)
+and tools/trace.py merges it with the Java test log.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "python"))
+
+_TRACE: list[dict] = []
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "req(*ids): requirement IDs verified by this test")
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    rep = outcome.get_result()
+    if rep.when == "call" or (rep.when == "setup" and rep.outcome != "passed"):
+        ids = [a for m in item.iter_markers("req") for a in m.args]
+        _TRACE.append({"test": item.nodeid, "reqs": ids, "outcome": rep.outcome})
+
+
+def pytest_sessionfinish(session, exitstatus):
+    out = Path(os.environ.get("SPM_TRACE", ROOT / "build" / "py_trace.json"))
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(_TRACE, indent=1))
+
+
+@pytest.fixture(scope="session")
+def golden():
+    path = ROOT / "build" / "golden.json"
+    if not path.exists():
+        pytest.fail("build/golden.json missing - run `make golden`")
+    return json.loads(path.read_text())

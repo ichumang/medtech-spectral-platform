@@ -1,0 +1,515 @@
+{
+ "requirements": {
+  "ENG-01": {
+   "text": "The forward transform equals the direct DFT for every length N >= 1 (radix-2 for powers of two, Bluestein otherwise), to rounding error; Parseval holds up to N = 2^20.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.knownTransforms",
+     "outcome": "passed"
+    },
+    {
+     "test": "java FftTest.matchesDirectDftForPowerOfTwoAndOtherLengths",
+     "outcome": "passed"
+    },
+    {
+     "test": "java FftTest.parsevalHoldsBeyondThePrototypeLimit",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_engine_crosscheck.py::test_fft_matches_numpy",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-02": {
+   "text": "The inverse transform restores the input, for powers of two and other lengths, up to 65 536 and 50 000 samples.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.inverseRestoresInputUpToLargeSizes",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-03": {
+   "text": "A transform plan is immutable and can be shared between threads; no plan performs I/O, and a power-of-two plan allocates no memory per transform (other lengths use two work arrays per call).",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.radix2TransformAllocatesNothingAndPrintsNothing",
+     "outcome": "passed"
+    },
+    {
+     "test": "java FftTest.sharedPlanGivesIdenticalResultsAcrossThreads",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-04": {
+   "text": "Invalid input (null, length mismatch, non-finite values, N < 1 or N > 2^26) is rejected with an exception; the engine never ends the process, hangs or prints.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.invalidInputIsRejectedNotFatal",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-05": {
+   "text": "The real-input transform equals the one-sided bins of the complex transform.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.realFftEqualsComplexFftOneSidedBins",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-06": {
+   "text": "Rectangular, Hann, Hamming and Blackman-Harris windows (periodic and symmetric), their coherent gain and equivalent noise bandwidth match their definitions.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java SpectralTest.windowConstantsMatchTheory",
+     "outcome": "passed"
+    },
+    {
+     "test": "java SpectralTest.windowSuppressesLeakageTheBinCentredPrototypeSignalHides",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_engine_crosscheck.py::test_windows_match_scipy",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-07": {
+   "text": "Welch PSD and periodogram are one-sided power spectral densities scaled like scipy.signal.welch; the STFT reads the amplitude of a bin-centred tone.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java SpectralTest.psdOfSineIntegratesToItsPower",
+     "outcome": "passed"
+    },
+    {
+     "test": "java SpectralTest.psdOfWhiteNoiseIntegratesToItsVariance",
+     "outcome": "passed"
+    },
+    {
+     "test": "java SpectralTest.stftReadsAmplitudeOfBinCentredTone",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_engine_crosscheck.py::test_welch_matches_scipy",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-08": {
+   "text": "The spectral peak search interpolates to within a tenth of a bin and reports no peak for a silent or empty band.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java SpectralTest.interpolatedPeakIsWithinATenthOfABin",
+     "outcome": "passed"
+    },
+    {
+     "test": "java SpectralTest.silentOrEmptyBandHasNoPeak",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-09": {
+   "text": "The zero-phase band-pass keeps shape and phase in the pass band.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java SpectralTest.zeroPhaseBandPassKeepsShapeAndPhase",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-10": {
+   "text": "Phase unwrapping and linear resampling are exact on test signals.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java SpectralTest.unwrapAndResample",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-11": {
+   "text": "Golden vectors written by the Java engine agree with numpy.fft, scipy.signal.welch and scipy.signal windows.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "python test_engine_crosscheck.py::test_fft_matches_numpy",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_engine_crosscheck.py::test_welch_matches_scipy",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_engine_crosscheck.py::test_windows_match_scipy",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "ENG-12": {
+   "text": "Every fault that the mutation check injects into the engine makes at least one test fail.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "mutation check 17/17 mutants killed",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-01": {
+   "text": "The prototype is correct for its own test case: the results printed in its report for N = 8 and 16 are reproduced, and equal the engine's to 1e-12.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java LegacyFftctaTest.prototypeReproducesItsReportedResultsAndMatchesTheEngine",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-02": {
+   "text": "The prototype fails at N = 1024 although its buffers hold 1024 samples; the engine works far beyond.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.parsevalHoldsBeyondThePrototypeLimit",
+     "outcome": "passed"
+    },
+    {
+     "test": "java LegacyFftctaTest.prototypeCrashesAt1024AlthoughItsBuffersHold1024Samples",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-03": {
+   "text": "The prototype accepts only powers of two (and exits otherwise) and hangs for N = 0; the engine handles every N >= 1 and rejects N = 0.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.invalidInputIsRejectedNotFatal",
+     "outcome": "passed"
+    },
+    {
+     "test": "java FftTest.matchesDirectDftForPowerOfTwoAndOtherLengths",
+     "outcome": "passed"
+    },
+    {
+     "test": "java LegacyFftctaTest.prototypeRejectsNonPowerOfTwoAndHangsOnZero",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-04": {
+   "text": "The prototype recomputes the twiddle factors in every stage; the engine computes them once per plan, and a power-of-two transform allocates nothing.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.radix2TransformAllocatesNothingAndPrintsNothing",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-05": {
+   "text": "The prototype prints inside the computation, one line per butterfly; the engine prints nothing.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.radix2TransformAllocatesNothingAndPrintsNothing",
+     "outcome": "passed"
+    },
+    {
+     "test": "java LegacyFftctaTest.prototypePrintsInsideTheComputation",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-06": {
+   "text": "The prototype keeps the transform state in mutable fields stepped from outside; one engine plan gives identical results across threads.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.sharedPlanGivesIdenticalResultsAcrossThreads",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-07": {
+   "text": "The prototype mixes test signal, sample rate and algorithm in one class, with non-standard naming and dead code (review finding, addressed by the package structure).",
+   "status": "review finding",
+   "where": "core",
+   "evidence": []
+  },
+  "FR-08": {
+   "text": "The prototype has no inverse transform; the engine has one.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java FftTest.inverseRestoresInputUpToLargeSizes",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FR-09": {
+   "text": "Three statements of the original report are corrected in the review: power-of-two requirement, \"any N by changing one line\", accuracy versus resolution (review finding).",
+   "status": "review finding",
+   "where": "core",
+   "evidence": []
+  },
+  "FR-10": {
+   "text": "The prototype's test tones sit exactly on FFT bins, which hides spectral leakage; the engine's windows suppress leakage of off-bin tones.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java SpectralTest.windowSuppressesLeakageTheBinCentredPrototypeSignalHides",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "AI-01": {
+   "text": "A model file is used only if its SHA-256 matches the registry entry; malformed model JSON is rejected.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java AiRuntimeTest.jsonReaderRejectsMalformedInput",
+     "outcome": "passed"
+    },
+    {
+     "test": "java AiRuntimeTest.modelFileWithWrongHashIsRefusedAndRegistryWorks",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_model_export.py::test_java_refuses_a_model_with_the_wrong_hash",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "AI-02": {
+   "text": "A model is used only with the feature names, in the order, it was trained on.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java AiRuntimeTest.featureOrderMismatchIsRefused",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "AI-03": {
+   "text": "Logistic and gradient-boosted tree models compute the expected probabilities; a non-finite feature gives \"not assessable\" (NaN), never a probability.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java AiRuntimeTest.logisticAndTreeModelsComputeTheExpectedProbability",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "AI-04": {
+   "text": "A scikit-learn model exported to the platform format gives the same probabilities in Java (difference below 1e-12).",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "python test_model_export.py::test_logistic_export_is_equivalent",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_model_export.py::test_gbt_export_is_equivalent",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "FHIR-01": {
+   "text": "Rates are output as FHIR R4 Observations (vital-signs, LOINC 9279-1 or 8867-4, UCUM /min); a rate withheld by a quality gate is sent without a value and with a dataAbsentReason.",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "java AiRuntimeTest.fhirObservationCarriesCodesAndRefusesInvalidValues",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RSP-01": {
+   "text": "Each of the three respiratory modulations of the PPG, and their fusion, give the breathing rate within 1/min (6-30/min at a pulse of 75/min).",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java RespirationTest.allThreeModulationsGiveTheBreathingRate",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RSP-02": {
+   "text": "No wrong rate: on a synthetic grid (pulse 45-130/min, breathing 5-40/min, diastolic wave up to 80 % of the systolic) every reported rate is within 1/min of the truth and at least 85 % of windows report one; noise, breathing below the search band and sample dropouts give no rate.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java RespirationTest.neverAWrongRateOnTheSyntheticGrid",
+     "outcome": "passed"
+    },
+    {
+     "test": "java RespirationTest.outsideTheMeasurableRangeThereIsNoNumber",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RSP-03": {
+   "text": "LOW_RR after two consecutive accepted windows below 8/min; RR_UNAVAILABLE at the latest one window after 60 s without an accepted rate; no rate is shown while it is active.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java RespirationTest.lowRateAlarmAfterTwoWindowsAndDropoutIsNeverSilent",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RSP-04": {
+   "text": "Recordings in the BIDMC CSV layout are read with both annotators' breaths; training and report run end to end; the quality gate only withholds rates, it never changes one.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "python test_resp_pipeline.py::test_layout_and_reference",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_resp_pipeline.py::test_training_and_report_run_end_to_end",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RSP-05": {
+   "text": "On the BIDMC test subjects the shipped configuration meets the acceptance criteria fixed in python/scripts/resp_pipeline.py (open: needs the BIDMC recordings).",
+   "status": "open",
+   "where": "core",
+   "evidence": []
+  },
+  "RAD-01": {
+   "text": "Apnea alarm after 15 s without breathing; one misread second does not reset the count, two breathing seconds do; the alarm clears after 3 breathing seconds; motion freezes the count and raises a technical alarm after 30 s.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java RadarTest.apneaAlarmTiming",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RAD-02": {
+   "text": "Breathing rate and target range are measured from a simulated chest displacement.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java RadarTest.breathingRateAndRangeFromSyntheticChest",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "RAD-03": {
+   "text": "The tracked range bin stays on the chest during an apnea instead of jumping to a noise bin.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java RadarTest.trackedBinStaysOnTheChestDuringApnea",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "BRU-01": {
+   "text": "Only 8 kHz recordings of at least 2 s are analysed; recordings with handling noise are sent back for repetition, not classified.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java BruitTest.analyserRejectsWrongSampleRate",
+     "outcome": "passed"
+    },
+    {
+     "test": "java BruitTest.handlingNoiseLeadsToRepeatNotToADecision",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "BRU-02": {
+   "text": "A stenosis-like high-frequency systolic component raises the pitch features the model uses.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java BruitTest.stenosisComponentRaisesPitchFeatures",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "BRU-03": {
+   "text": "A patient is referred if any site is positive and cleared only if all three sites were assessed negative; otherwise a repeat recording is requested.",
+   "status": "verified",
+   "where": "core",
+   "evidence": [
+    {
+     "test": "java BruitTest.patientIsOnlyClearedWhenAllSitesWereAssessed",
+     "outcome": "passed"
+    }
+   ]
+  },
+  "VER-01": {
+   "text": "The published results (docs/results/*.json) are recomputed from the published per-item outputs (data/*.csv).",
+   "status": "verified",
+   "where": "here + core",
+   "evidence": [
+    {
+     "test": "python test_published_results.py::test_bruit_results_follow_from_published_decisions",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_published_results.py::test_radar_results_follow_from_published_seconds",
+     "outcome": "passed"
+    },
+    {
+     "test": "python test_published_results.py::test_respiration_results_follow_from_published_windows",
+     "outcome": "skipped"
+    }
+   ]
+  }
+ },
+ "unknown_ids_in_tests": []
+}

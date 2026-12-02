@@ -3,7 +3,7 @@
 Each requirement is verified by tests that carry its ID (`@Test(req = ...)` in
 Java, `@pytest.mark.req(...)` in Python). `tools/trace.py` turns the test logs
 into [results/trace.md](results/trace.md); a requirement without passing
-evidence fails the build, unless it is marked *review finding* or *open*.
+evidence fails the build, unless it is marked *review finding* or *open*. 
 
 ## Spectral engine
 

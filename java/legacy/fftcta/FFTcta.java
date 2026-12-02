@@ -1,6 +1,6 @@
 // Original prototype: radix-2 Cooley-Tukey FFT, single class, as written in
 // the project report "FFT implementation in Java". Transcribed from the
-// printed listing; only line breaks introduced by the PDF were joined.
+// printed listing; only line breaks introduced by the PDF were joined. 
 // Kept unchanged as the baseline of the prototype review
 // (docs/prototype-review.md). Not part of the product build.
 package fftcta;

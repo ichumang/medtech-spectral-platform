@@ -10,7 +10,7 @@ this repository.
 
 To run App A:
 
-1. Download the CSV files from the dataset's `bidmc_csv` folder on
+1. Download the CSV files from the dataset's `bidmc_csv` folder on 
    PhysioNet (`bidmc_NN_Signals.csv` and `bidmc_NN_Breaths.csv`, NN = 01..53).
 2. Put them in `data/bidmc/` (git-ignored).
 3. `make respiration` (without the files the target prints `SKIP` and exits

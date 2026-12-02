@@ -1,0 +1,45 @@
+{
+ "gate": {
+  "artefact_caught": 32,
+  "artefact_total": 32,
+  "clean_rejected": 3,
+  "clean_total": 184
+ },
+ "recording": {
+  "tp": 26,
+  "fn": 0,
+  "tn": 149,
+  "fp": 6,
+  "sensitivity": 1.0,
+  "sensitivity_ci": [
+   0.8712669561953784,
+   1.0
+  ],
+  "specificity": 0.9612903225806452,
+  "specificity_ci": [
+   0.9181273811193313,
+   0.9821405587654344
+  ],
+  "auc": 0.9930521091811414
+ },
+ "patient": {
+  "tp": 22,
+  "fn": 0,
+  "tn": 26,
+  "fp": 3,
+  "sensitivity": 1.0,
+  "sensitivity_ci": [
+   0.8513404742740388,
+   1.0
+  ],
+  "specificity": 0.896551724137931,
+  "specificity_ci": [
+   0.7361455275293085,
+   0.9641857596186989
+  ]
+ },
+ "n_test_patients": 72,
+ "n_test_recordings": 216,
+ "patients_repeat": 21,
+ "high_flow_test_patients": 9
+}

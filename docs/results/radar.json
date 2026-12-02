@@ -4,7 +4,7 @@
   "detected": 54,
   "sensitivity": 1.0,
   "sensitivity_ci": [
-   0.9335841332189981,
+   0.9335841332189981, 
    1.0
   ],
   "late_alarms": 0,

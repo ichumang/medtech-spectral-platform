@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-
+ 
 /**
  * HL7 FHIR R4 Observation for a rate-type vital sign (vital-signs profile,
  * LOINC code, UCUM unit "/min"). A value the quality gate rejected is sent

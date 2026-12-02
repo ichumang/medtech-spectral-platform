@@ -7,7 +7,7 @@ One spectral-analysis core, three monitoring and screening products on top.
  App B  apps/radar         60 GHz radar -> breathing, apnea alarm               (private)
  App C  apps/bruit         stethoscope -> refer / no referral / repeat          (private)
           |   quality rules, alarm state machines, decision rules (deterministic)
-          |
+          | 
  ai/      model runtime: registry with SHA-256, feature-order check, logistic and tree ensembles
  fhir/    FHIR R4 Observation output
  engine/  FFT (radix-2 + Bluestein), real FFT, windows, Welch/periodogram/STFT, peaks, filters

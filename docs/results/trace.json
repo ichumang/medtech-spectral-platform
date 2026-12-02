@@ -4,7 +4,7 @@
    "text": "The forward transform equals the direct DFT for every length N >= 1 (radix-2 for powers of two, Bluestein otherwise), to rounding error; Parseval holds up to N = 2^20.",
    "status": "verified",
    "where": "here + core",
-   "evidence": [
+   "evidence": [ 
     {
      "test": "java FftTest.knownTransforms",
      "outcome": "passed"

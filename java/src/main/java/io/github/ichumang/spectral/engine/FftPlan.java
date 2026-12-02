@@ -1,5 +1,5 @@
 package io.github.ichumang.spectral.engine;
-
+ 
 /**
  * Discrete Fourier transform of one fixed length N.
  *

@@ -1,4 +1,4 @@
-package io.github.ichumang.spectral.cli;
+package io.github.ichumang.spectral.cli; 
 
 import io.github.ichumang.spectral.ai.Model;
 import io.github.ichumang.spectral.ai.ModelLoader;

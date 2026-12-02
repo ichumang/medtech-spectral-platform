@@ -3,7 +3,7 @@
 
 Public repository: *here* = verified by the tests in this repository; *core* = verified by the private core's tests at core commit a7e7881b3218 (docs/results/core_trace.json).
 
-36 verified, 2 review finding, 1 open of 39 requirements.
+36 verified, 2 review finding, 1 open of 39 requirements. 
 
 | ID | Status | Evidence |
 |---|---|---|

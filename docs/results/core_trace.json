@@ -6,7 +6,7 @@
    "where": "here",
    "evidence": [
     {
-     "test": "java FftTest.knownTransforms",
+     "test": "java FftTest.knownTransforms", 
      "outcome": "passed"
     },
     {

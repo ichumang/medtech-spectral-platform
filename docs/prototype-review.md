@@ -9,7 +9,7 @@ class through reflection (`LegacyFftctaTest`) or shows the engine without
 the defect. IDs refer to [requirements.md](requirements.md).
 
 ## What was right
-
+ 
 **FR-01** The arithmetic is correct. For its test signal (1 kHz and 2 kHz
 at 8 kHz sampling) the prototype reproduces the stage outputs printed in
 its report for N = 8 and N = 16, and its final spectrum equals the new

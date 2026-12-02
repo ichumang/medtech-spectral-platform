@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/ichumang/medtech-spectral-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/ichumang/medtech-spectral-platform/actions/workflows/ci.yml)
 
-Spectral-analysis platform behind three AI-assisted patient-monitoring and
+Spectral-analysis platform behind three AI-assisted patient-monitoring and 
 screening products, built the way a regulated medical software project is
 built: a Java 21 runtime without third-party libraries, Python only for
 offline work, requirement-tagged tests, a generated traceability matrix,

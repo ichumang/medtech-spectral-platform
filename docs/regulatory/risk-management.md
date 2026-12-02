@@ -1,4 +1,4 @@
-# Risk management (ISO 14971 excerpt)
+# Risk management (ISO 14971 excerpt) 
 
 Software-related hazards, their controls and the evidence that the
 controls work. Severity is qualitative. Probabilities of occurrence are not

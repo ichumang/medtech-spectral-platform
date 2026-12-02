@@ -1,4 +1,4 @@
-package io.github.ichumang.spectral.io;
+package io.github.ichumang.spectral.io; 
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

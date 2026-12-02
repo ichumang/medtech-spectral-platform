@@ -4,7 +4,7 @@ package io.github.ichumang.spectral.engine;
  * Direct O(N^2) DFT, X[k] = sum x[n] exp(-j 2 pi k n / N), exactly the
  * definition the prototype report starts from. Used as the test oracle for
  * {@link FftPlan}; too slow for production use.
- */
+ */ 
 public final class Dft {
 
     private Dft() {

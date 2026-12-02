@@ -1,7 +1,7 @@
 #!/bin/sh
 # Fetch JaCoCo (coverage tool, test-only) from its official GitHub release and
 # check the pinned SHA-256 before use. Nothing from it ships in the product.
-set -eu
+set -eu 
 VER=0.8.12
 SHA=35cf2a2b8937659ecbc8d0d3902dfa7f55b7ed2250e82424036a3e1d12462cd7
 DIR=build/tools/jacoco

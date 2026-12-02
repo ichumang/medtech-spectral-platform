@@ -1,6 +1,6 @@
 # Build and verification of the public part. JDK 21 and Python 3.13 with
 # python/requirements.txt; no Maven/Gradle dependencies (docs/architecture.md).
-# `make all` runs everything CI runs and stops at the first failure.
+# `make all` runs everything CI runs and stops at the first failure. 
 
 JAVAC  ?= javac
 JAVA   ?= java

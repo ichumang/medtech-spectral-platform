@@ -1,5 +1,5 @@
 package io.github.ichumang.spectral.cli;
-
+ 
 import io.github.ichumang.spectral.engine.FftPlan;
 import io.github.ichumang.spectral.engine.Spectral;
 import io.github.ichumang.spectral.engine.Windows;

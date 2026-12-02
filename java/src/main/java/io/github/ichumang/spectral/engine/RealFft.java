@@ -1,4 +1,4 @@
-package io.github.ichumang.spectral.engine;
+package io.github.ichumang.spectral.engine; 
 
 /**
  * One-sided spectrum of a real signal of power-of-two length N via one

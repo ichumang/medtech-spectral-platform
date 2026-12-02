@@ -1,4 +1,4 @@
-package io.github.ichumang.spectral.engine;
+package io.github.ichumang.spectral.engine; 
 
 /** Time-domain helpers used before and after the spectral steps. */
 public final class Signals {

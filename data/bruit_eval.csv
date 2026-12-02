@@ -2,7 +2,7 @@ id,patient,site,split,stenosis,stenosis_site,label,label_site,artefact,high_flow
 p000_arterial,p000,arterial,train,0.3401,0.2014,0,0,0,1,1,0.0100645,NO_REFERRAL
 p000_mid,p000,mid,train,0.3401,0.2014,0,0,0,1,1,0.0122801,NO_REFERRAL
 p000_venous,p000,venous,train,0.3401,0.3401,0,0,1,1,0,,REPEAT_RECORDING
-p001_arterial,p001,arterial,train,0.8487,0.321,1,0,0,0,1,0.00942274,NO_REFERRAL
+p001_arterial,p001,arterial,train,0.8487,0.321,1,0,0,0,1,0.00942274,NO_REFERRAL 
 p001_mid,p001,mid,train,0.8487,0.8487,1,1,0,0,1,1,REFER
 p001_venous,p001,venous,train,0.8487,0.321,1,0,0,0,1,0.0217824,NO_REFERRAL
 p002_arterial,p002,arterial,train,0.0111,0.0063,0,0,0,0,1,0.000214524,NO_REFERRAL

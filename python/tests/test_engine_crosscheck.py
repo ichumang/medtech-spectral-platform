@@ -1,7 +1,7 @@
 """The Java engine against independent implementations: numpy.fft and
 scipy.signal (vectors written by `make golden`)."""
 
-import numpy as np
+import numpy as np 
 import pytest
 from scipy import signal
 

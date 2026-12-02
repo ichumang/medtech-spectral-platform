@@ -1,5 +1,5 @@
 package io.github.ichumang.spectral.engine;
-
+ 
 /**
  * Power spectral density (periodogram and Welch average, scaled like
  * scipy.signal.welch with scaling="density"), short-time spectra, and the

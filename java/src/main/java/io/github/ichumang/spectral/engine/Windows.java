@@ -1,6 +1,6 @@
 package io.github.ichumang.spectral.engine;
 
-/**
+/** 
  * Analysis windows and their scaling constants.
  *
  * <p>"Periodic" windows (DFT-even) are the right choice for spectral

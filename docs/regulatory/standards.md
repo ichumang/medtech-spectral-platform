@@ -1,5 +1,5 @@
 # Standards and regulations map
-
+ 
 Status as researched in November 2026. "Where" points to the place in this
 repository that responds to the requirement; process items that a company
 QMS would own (e.g. supplier control, post-market surveillance) are not

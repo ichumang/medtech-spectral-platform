@@ -6,7 +6,7 @@ where the algorithms that produced data/*.csv are not included."""
 from __future__ import annotations
 
 import json
-import math
+import math 
 
 import pandas as pd
 import pytest

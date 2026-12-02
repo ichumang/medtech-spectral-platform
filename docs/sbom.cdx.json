@@ -5,7 +5,7 @@
  "metadata": {
   "component": {
    "type": "application",
-   "name": "medtech-spectral-platform",
+   "name": "medtech-spectral-platform", 
    "description": "Java runtime of the spectral platform"
   }
  },

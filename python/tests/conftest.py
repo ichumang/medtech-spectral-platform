@@ -1,7 +1,7 @@
 """Shared pytest setup and requirement markers for traceability.
 
 Tests carry @pytest.mark.req("ENG-07", ...); after the run the mapping
-test -> requirements -> outcome goes to build/py_trace.json (or $SPM_TRACE)
+test -> requirements -> outcome goes to build/py_trace.json (or $SPM_TRACE) 
 and tools/trace.py merges it with the Java test log.
 """
 
